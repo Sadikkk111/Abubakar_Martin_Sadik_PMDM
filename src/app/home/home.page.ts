@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CuestionarioService } from './../servicios/cuestionario.service';
+import { AlertController } from '@ionic/angular';
 import { IPregunta } from './../interfaces/interfaces';
 
 @Component({
@@ -8,16 +9,24 @@ import { IPregunta } from './../interfaces/interfaces';
   styleUrls: ['home.page.scss'],
   standalone: false,
 })
-export class HomePage {
+export class HomePage implements OnInit {
+  galderak: IPregunta[] = [];
 
-  //Importar servicio
-  constructor() {}
+  constructor(
+    private cuestionarioService: CuestionarioService,
+    private alertCtrl: AlertController
+  ) {}
 
-  //Crear método para gestionar el onclick de RESPONDER
-  //Recibirá un IPregunta y llamará al servicio para realizar las operaciones necesarias.
+  ngOnInit() {
+    this.cuestionarioService.galderak$.subscribe(datos => {
+      this.galderak = datos;
+    });
+  }
 
-  //Crear método para gestionar el onclick de Guardar
-  //No recibe parámetros y llamará al servicio para realizar las operaciones necesarias.
+  async erantzunGaldera(index: number) {
+    const zuzena = await this.cuestionarioService.erantzunGaldera(index);
+  }
 
-
+  public gordeBotoia() {
+  }
 }

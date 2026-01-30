@@ -20,8 +20,17 @@
   color: #8c8c8c;
 
   margin: 0;
+
 }
 
 #container a {
   text-decoration: none;
+}
+
+
+
+#gorde {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

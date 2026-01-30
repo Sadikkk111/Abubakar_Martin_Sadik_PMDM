@@ -1,26 +1,51 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Cuestionario
+      <app-goiburukoa />
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <!-- Leer todas las preguntas del cuestionario-->
   <ion-list>
-    <ion-item>
-      <!-- añadir el logotipo -->
-      <!-- Añadir ion-badge para el caso de acertar la respuesta, contador de intentos y mostrar todos los intentos incorrectos
-      -- 1-Si se acierta: Poner color success y mostrarlo a la derecha de la página (ver-> slot)
-      -- 2-Si se falla: Poner color danger y mostrarlo a la derecha de la página (ver-> slot)
-      -- 3-Si hay intentos incorrectos, mostrarlos con color warning y mostrarlo a la derecha de la página (ver-> slot)
-      -->
-
-      <!-- Añadir botón para responder mediante un-->
-
-    </ion-item>
+    @for (galdera of galderak; track galdera; let i = $index) {
+      <ion-item>
+        <ion-img [src]="galdera.logotipo" 
+          style="width: 200px; height: 200px; margin-right: 20px;">
+        </ion-img>
+        
+        <div slot="end" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          
+          @if (galdera.acierto) {
+            <ion-badge color="success">
+              {{ galdera.respuesta }}
+            </ion-badge>
+          }
+          
+          @if (galdera.respuestasIncorrectas && galdera.respuestasIncorrectas.length > 0) {
+            <ion-badge color="danger">
+              -{{ galdera.respuestasIncorrectas.length }}
+            </ion-badge>
+            <ion-badge color="warning">
+              @for (erantzunaOkerra of galdera.respuestasIncorrectas; track erantzunaOkerra) {
+                {{ erantzunaOkerra }}
+              }
+            </ion-badge>
+          }
+          @if (!galdera.acierto) {
+            <ion-button (click)="erantzunGaldera(i)" 
+                        class="erantzun">
+              Erantzun
+            </ion-button>
+          }
+        </div>
+      </ion-item>
+    }
   </ion-list>
-  <!--Botón de guardar el cuestionario-->
 
+  <div id="gorde">
+    <ion-button fill="clear" (click)="gordeBotoia()">
+      Gorde
+    </ion-button>
+  </div>
 </ion-content>
